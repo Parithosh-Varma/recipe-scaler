@@ -88,3 +88,14 @@ button:hover { filter: brightness(1.08); }
   min-height: 3rem;
   font-family: ui-monospace, monospace;
 }
+
+.copy-btn {
+  margin-top: 0.5rem;
+  background: var(--muted);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+}
+
+.copy-btn.copied {
+  background: #2d8a4e;
+}

@@ -112,7 +112,29 @@ function init() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", init);
+function initCopyButton() {
+  const copyBtn = document.getElementById("copy-btn");
+  const output = document.getElementById("output");
+  if (!copyBtn || !output) return;
+
+  copyBtn.addEventListener("click", () => {
+    const text = output.textContent;
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      copyBtn.textContent = "Copied!";
+      copyBtn.classList.add("copied");
+      setTimeout(() => {
+        copyBtn.textContent = "Copy to clipboard";
+        copyBtn.classList.remove("copied");
+      }, 2000);
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  init();
+  initCopyButton();
+});
 
 if (typeof module !== "undefined") {
   module.exports = { parseQuantity, parseLine, formatQuantity, scaleAndConvert, scaleRecipe };
